@@ -16,7 +16,7 @@
   },
   "tier": "stub",
   "type": "town",
-  "region": "undetermined",
+  "region": "moab-transjordan",
   "eras": [],
   "first_reference": "Deuteronomy 4:43",
   "references": [
@@ -26,14 +26,14 @@
     "1 Chronicles 6:71"
   ],
   "identification": {
-    "status": "secure",
-    "note": ""
+    "status": "disputed",
+    "note": "The exact site is uncertain; Scripture places it in Bashan, in Manasseh's territory east of the Jordan (Joshua 20:8)."
   },
   "modern_name": null,
   "n_people": 0,
   "related_people": [],
   "unnamed_people": [],
-  "description": "",
+  "description": "A town in Bashan, in the eastern half of Manasseh's territory, that Moses set apart as one of three cities of refuge east of the Jordan (Deuteronomy 4:41-43; Joshua 20:8). It was also one of the towns given to the Levites (Joshua 21:27).",
   "geo": {
     "lat": 32.78111,
     "lng": 35.93472,

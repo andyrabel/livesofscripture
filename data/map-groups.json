@@ -58,6 +58,13 @@
       ]
     },
     {
+      "id": "cities-of-refuge",
+      "name": "Cities of refuge",
+      "blurb": "The six cities where someone who killed another person by accident could flee and be safe until their case was judged (Numbers 35:9-34; Joshua 20). Three lie west of the Jordan, and three east of it, which Moses had already set apart (Deuteronomy 4:41-43).",
+      "extent": "holy-land",
+      "places": ["kedesh", "shechem", "hebron", "bezer", "ramoth-gilead", "golan"]
+    },
+    {
       "id": "davids-rise",
       "name": "David's rise",
       "blurb": "From the fields of Bethlehem to the throne in Jerusalem.",

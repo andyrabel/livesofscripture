@@ -2969,10 +2969,12 @@
     "alt_names": [],
     "tier": "stub",
     "type": "town",
-    "region": "undetermined",
+    "region": "moab-transjordan",
     "eras": [],
     "n_people": 0,
-    "disambiguation": ""
+    "disambiguation": "",
+    "lat": 31.78603,
+    "lng": 35.90168
   },
   {
     "place_id": "bileam",
@@ -6050,10 +6052,12 @@
     "alt_names": [],
     "tier": "stub",
     "type": "town",
-    "region": "undetermined",
+    "region": "moab-transjordan",
     "eras": [],
     "n_people": 0,
-    "disambiguation": ""
+    "disambiguation": "",
+    "lat": 32.78111,
+    "lng": 35.93472
   },
   {
     "place_id": "golgotha",

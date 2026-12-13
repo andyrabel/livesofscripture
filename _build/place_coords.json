@@ -432,6 +432,25 @@
         ]
       ]
     },
+    "bezer": {
+      "lat": 31.78603,
+      "lng": 35.90168,
+      "confidence": 442,
+      "kind": "point",
+      "openbible": "Bezer",
+      "candidates": [
+        [
+          35.90168,
+          31.78603,
+          442
+        ],
+        [
+          35.85684,
+          31.71663,
+          62
+        ]
+      ]
+    },
     "buz": {
       "lat": 28.35661,
       "lng": 38.98797,
@@ -1122,6 +1141,13 @@
           52
         ]
       ]
+    },
+    "golan": {
+      "lat": 32.78111,
+      "lng": 35.93472,
+      "confidence": 680,
+      "kind": "point",
+      "openbible": "Golan"
     },
     "golgotha": {
       "lat": 31.77844,
