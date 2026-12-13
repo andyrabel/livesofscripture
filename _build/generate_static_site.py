@@ -3827,6 +3827,368 @@ def build_tribe_sunburst_chart_page(layout):
 
 
 # ---------------------------------------------------------------------
+# "The 12 Tribes of Israel in Birth Order" chart
+# (charts.html hub + charts/twelve-tribes-birth-order.html)
+# ---------------------------------------------------------------------
+# Part 1 is Jacob's twelve sons in the order Genesis narrates their births,
+# with mother, the verse where each is named, a paraphrase (never a
+# quotation -- see CLAUDE.md "Bible Version Handling") of the reason the
+# mother or father gives for the name, and the stored name_meaning from
+# data/people/<id>.json. Part 2 compares every list of the sons/tribes
+# Scripture gives, one column per passage, colored by mother.
+
+TO_MOTHERS = {
+    "leah": ("Leah", "var(--era-patriarchal)"),
+    "rachel": ("Rachel", "var(--era-exodus)"),
+    "bilhah": ("Bilhah", "var(--era-judges)"),
+    "zilpah": ("Zilpah", "var(--era-united-monarchy)"),
+}
+
+# Ephraim and Manasseh are Joseph's sons, so they sit in Rachel's line, the
+# same grouping charts/twelve-tribes.html uses.
+TO_TRIBE_MOTHER = {
+    "Reuben": "leah", "Simeon": "leah", "Levi": "leah", "Judah": "leah",
+    "Issachar": "leah", "Zebulun": "leah",
+    "Joseph": "rachel", "Benjamin": "rachel", "Ephraim": "rachel", "Manasseh": "rachel",
+    "Dan": "bilhah", "Naphtali": "bilhah",
+    "Gad": "zilpah", "Asher": "zilpah",
+}
+
+# (person_id, mother key, naming reference, paraphrased reason for the name)
+TO_BIRTH_ORDER = [
+    ("reuben", "leah", "Genesis 29:32",
+     "Leah said the LORD had seen her affliction, and now her husband would love her."),
+    ("simeon", "leah", "Genesis 29:33",
+     "Leah said the LORD had heard that she was unloved."),
+    ("levi", "leah", "Genesis 29:34",
+     "Leah said that now her husband would become attached to her."),
+    ("judah", "leah", "Genesis 29:35",
+     "Leah said that this time she would praise the LORD."),
+    ("dan", "bilhah", "Genesis 30:6",
+     "Rachel said God had judged her case, heard her, and given her a son."),
+    ("naphtali", "bilhah", "Genesis 30:8",
+     "Rachel said she had wrestled hard with her sister and won."),
+    ("gad", "zilpah", "Genesis 30:11",
+     "Leah announced that good fortune had come (KJV: “a troop cometh”)."),
+    ("asher", "zilpah", "Genesis 30:13",
+     "Leah said she was happy, and women would call her happy."),
+    ("issachar", "leah", "Genesis 30:18",
+     "Leah said God had given her wages for giving her maid to her husband."),
+    ("zebulun", "leah", "Genesis 30:20",
+     "Leah said God had given her a good gift, and now her husband would live with her."),
+    ("joseph", "rachel", "Genesis 30:23-24",
+     "Rachel said God had taken away her reproach, and asked the LORD to add another son."),
+    ("benjamin", "rachel", "Genesis 35:16-18",
+     "Rachel, dying in childbirth near Bethlehem, named him Ben-oni; Jacob called him Benjamin."),
+]
+
+# Each list: id, short column label, reference, and the names in the order
+# the passage gives them. Every order below was checked verse by verse.
+TO_LISTS = [
+    {"id": "birth", "label": "Birth order", "ref": "Genesis 29:31–30:24; 35:16-18",
+     "names": ["Reuben", "Simeon", "Levi", "Judah", "Dan", "Naphtali", "Gad", "Asher",
+               "Issachar", "Zebulun", "Joseph", "Benjamin"],
+     "note": "The order Genesis narrates the births in, and the order usually given as their birth "
+             "order. Leah's daughter Dinah is born after Zebulun (Genesis 30:21) but is not the head of a tribe."},
+    {"id": "gen35", "label": "By mother", "ref": "Genesis 35:23-26",
+     "names": ["Reuben", "Simeon", "Levi", "Judah", "Issachar", "Zebulun", "Joseph", "Benjamin",
+               "Dan", "Naphtali", "Gad", "Asher"],
+     "note": "Grouped by mother: Leah's six, Rachel's two, then the sons of Bilhah and of Zilpah."},
+    {"id": "gen46", "label": "Into Egypt", "ref": "Genesis 46:8-25",
+     "names": ["Reuben", "Simeon", "Levi", "Judah", "Issachar", "Zebulun", "Gad", "Asher",
+               "Joseph", "Benjamin", "Dan", "Naphtali"],
+     "note": "The family that went down to Egypt, by mother: Leah, Zilpah, Rachel, Bilhah. Each mother's "
+             "sons are followed by their own sons."},
+    {"id": "gen49", "label": "Jacob's blessings", "ref": "Genesis 49:3-27",
+     "names": ["Reuben", "Simeon", "Levi", "Judah", "Zebulun", "Issachar", "Dan", "Gad", "Asher",
+               "Naphtali", "Joseph", "Benjamin"],
+     "note": "Jacob's last words to his sons. Simeon and Levi are addressed together (49:5-7), and "
+             "Zebulun comes before his older brother Issachar."},
+    {"id": "exod1", "label": "Exodus 1", "ref": "Exodus 1:2-5",
+     "names": ["Reuben", "Simeon", "Levi", "Judah", "Issachar", "Zebulun", "Benjamin", "Dan",
+               "Naphtali", "Gad", "Asher"],
+     "note": "Eleven names: Joseph is left out of the list because he was already in Egypt (1:5)."},
+    {"id": "num2", "label": "Camp order", "ref": "Numbers 2",
+     "names": ["Judah", "Issachar", "Zebulun", "Reuben", "Simeon", "Gad", "Ephraim", "Manasseh",
+               "Benjamin", "Dan", "Asher", "Naphtali"],
+     "note": "The camp around the tabernacle: east (Judah's camp), south (Reuben's), west (Ephraim's), "
+             "north (Dan's). Levi camps around the tabernacle in the middle (2:17). Numbers 7 and 10 "
+             "follow the same order."},
+    {"id": "deut33", "label": "Moses' blessing", "ref": "Deuteronomy 33:6-25",
+     "names": ["Reuben", "Judah", "Levi", "Benjamin", "Joseph", "Zebulun", "Issachar", "Gad", "Dan",
+               "Naphtali", "Asher"],
+     "note": "Eleven names: Simeon is not named. Ephraim and Manasseh are named inside Joseph's "
+             "blessing (33:17), and Zebulun and Issachar share one blessing (33:18-19)."},
+    {"id": "josh", "label": "Land allotted", "ref": "Joshua 13–19",
+     "names": ["Reuben", "Gad", "Manasseh", "Judah", "Ephraim", "Manasseh", "Benjamin", "Simeon",
+               "Zebulun", "Issachar", "Asher", "Naphtali", "Dan"],
+     "marks": {2: "½ east", 5: "½ west"},
+     "note": "The order the land is described: first the tribes east of the Jordan (Joshua 13), then the "
+             "lots west of it. Manasseh appears twice, once for each half. Levi receives towns, not a "
+             "territory (13:14; 21)."},
+    {"id": "chr", "label": "1 Chronicles 2", "ref": "1 Chronicles 2:1-2",
+     "names": ["Reuben", "Simeon", "Levi", "Judah", "Issachar", "Zebulun", "Dan", "Joseph",
+               "Benjamin", "Naphtali", "Gad", "Asher"],
+     "note": "The sons of Israel at the head of the Chronicles genealogies."},
+    {"id": "ezek48", "label": "Ezekiel's land", "ref": "Ezekiel 48:1-29",
+     "names": ["Dan", "Asher", "Naphtali", "Manasseh", "Ephraim", "Reuben", "Judah", "Benjamin",
+               "Simeon", "Issachar", "Zebulun", "Gad"],
+     "note": "Ezekiel's vision of the land, from north to south. The holy portion lies between Judah "
+             "and Benjamin (48:8-22)."},
+    {"id": "gates", "label": "Ezekiel's gates", "ref": "Ezekiel 48:31-34",
+     "names": ["Reuben", "Judah", "Levi", "Joseph", "Benjamin", "Dan", "Simeon", "Issachar",
+               "Zebulun", "Gad", "Asher", "Naphtali"],
+     "note": "The twelve gates of the city: north, east, south, then west, three to a side. Levi and "
+             "Joseph are back, and Ephraim and Manasseh are not named."},
+    {"id": "rev7", "label": "Revelation 7", "ref": "Revelation 7:5-8",
+     "names": ["Judah", "Reuben", "Gad", "Asher", "Naphtali", "Manasseh", "Simeon", "Levi",
+               "Issachar", "Zebulun", "Joseph", "Benjamin"],
+     "note": "The 12,000 sealed from each tribe. Judah comes first; Dan and Ephraim are not named, "
+             "while Joseph and Manasseh both are."},
+]
+
+TO_SLUG = "twelve-tribes-birth-order"
+
+
+def load_person(pid):
+    return json.loads((ROOT / "data" / "people" / f"{pid}.json").read_text())
+
+
+def to_person_link(name, base, cls=""):
+    pid = name.lower()
+    attr = f' class="{cls}"' if cls else ""
+    return f'<a{attr} href="{base}people/{pid}.html">{esc(name)}</a>'
+
+
+def to_mother_chip(key, base):
+    label, color = TO_MOTHERS[key]
+    return (f'<span class="to-mother"><span class="to-swatch" style="background:{color}"></span>'
+            f'<a href="{base}people/{key}.html">{label}</a></span>')
+
+
+def render_tribe_birth_order_table(base):
+    rows = []
+    for i, (pid, mother, ref, why) in enumerate(TO_BIRTH_ORDER, start=1):
+        person = load_person(pid)
+        nm = person.get("name_meaning") or {}
+        meaning = nm.get("meaning", "")
+        hitch = next((s for s in nm.get("sources", []) if s.get("type") == "hitchcock"), None)
+        meaning_html = esc(meaning)
+        if hitch:
+            meaning_html += (f' <a class="to-src" href="{esc(hitch["url"])}" rel="noopener" '
+                             f'title="Hitchcock&#x27;s Bible Names Dictionary">Hitchcock</a>')
+        rows.append(
+            f'<tr style="--to-mother:{TO_MOTHERS[mother][1]}">'
+            f'<td class="to-num">{i}</td>'
+            f'<td class="to-son"><strong>{to_person_link(person["name"], base)}</strong></td>'
+            f'<td>{to_mother_chip(mother, base)}</td>'
+            f'<td class="to-ref">{esc(ref)}</td>'
+            f'<td class="to-wrap">{esc(why)}</td>'
+            f'<td class="to-wrap">{meaning_html}</td></tr>'
+        )
+    body = "\n      ".join(rows)
+    return f"""<div class="table-scroll">
+    <table class="kp-table to-birth-table">
+      <thead><tr><th>#</th><th>Son</th><th>Mother</th><th>Born and named</th>
+      <th>Why the name was given</th><th>Name means</th></tr></thead>
+      <tbody>
+      {body}
+      </tbody>
+    </table>
+    </div>"""
+
+
+def render_tribe_orders_table(base):
+    n_rows = max(len(l["names"]) for l in TO_LISTS)
+    head = "".join(
+        f'<th scope="col"><a href="#to-{l["id"]}">{esc(l["label"])}</a>'
+        f'<span class="to-col-ref">{esc(l["ref"])}</span></th>'
+        for l in TO_LISTS
+    )
+    rows = []
+    for r in range(n_rows):
+        cells = [f'<th scope="row" class="to-num">{r + 1}</th>']
+        for l in TO_LISTS:
+            if r >= len(l["names"]):
+                cells.append('<td class="to-empty"></td>')
+                continue
+            name = l["names"][r]
+            mother = TO_TRIBE_MOTHER[name]
+            mark = l.get("marks", {}).get(r)
+            mark_html = f' <span class="to-mark">{esc(mark)}</span>' if mark else ""
+            cells.append(
+                f'<td class="to-cell" style="--to-mother:{TO_MOTHERS[mother][1]}">'
+                f'{to_person_link(name, base)}{mark_html}</td>'
+            )
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    body = "\n      ".join(rows)
+    return f"""<div class="table-scroll">
+    <table class="to-compare">
+      <thead><tr><th scope="col" class="to-num">#</th>{head}</tr></thead>
+      <tbody>
+      {body}
+      </tbody>
+    </table>
+    </div>"""
+
+
+def render_tribe_orders_notes():
+    items = "\n    ".join(
+        f'<li id="to-{l["id"]}"><strong>{esc(l["label"])}</strong> '
+        f'<span class="to-ref">({esc(l["ref"])})</span>. {esc(l["note"])}</li>'
+        for l in TO_LISTS
+    )
+    return f'<ol class="to-notes">\n    {items}\n  </ol>'
+
+
+def tribe_birth_order_json_ld():
+    items = []
+    for i, (pid, _m, _r, _w) in enumerate(TO_BIRTH_ORDER, start=1):
+        items.append({
+            "@type": "ListItem", "position": i,
+            "name": load_person(pid)["name"],
+            "url": f"{SITE_URL}/people/{pid}.html",
+        })
+    return json.dumps({
+        "@context": "https://schema.org", "@type": "ItemList",
+        "name": "The twelve sons of Jacob (the tribes of Israel) in birth order",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": len(items), "itemListElement": items,
+    }, indent=2, ensure_ascii=False)
+
+
+def build_tribe_orders_chart_page():
+    base = "../"
+    canonical = f"{SITE_URL}/charts/{TO_SLUG}.html"
+    title = "The 12 Tribes of Israel in Birth Order — Lives of Scripture"
+    description = ("Jacob's twelve sons in birth order, with each one's mother, the verse where he is named, "
+                   "and what his name means, plus a side-by-side comparison of all twelve orders Scripture "
+                   "lists the tribes in, from Genesis to Revelation.")
+    breadcrumb_ld = breadcrumb_json_ld([
+        ("Home", f"{SITE_URL}/"), ("Charts", f"{SITE_URL}/charts.html"),
+        ("The 12 Tribes of Israel in Birth Order", None),
+    ])
+    legend = "".join(
+        f'<span class="to-legend-item"><span class="to-swatch" style="background:{c}"></span>{l}</span>'
+        for l, c in TO_MOTHERS.values()
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{canonical}">
+
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="{base}favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="{base}images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{base}images/favicon-16x16.png">
+<link rel="apple-touch-icon" href="{base}apple-touch-icon.png">
+
+<link rel="manifest" href="{base}manifest.json">
+<meta name="theme-color" content="#7a5c2e">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lives of Scripture">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lives of Scripture">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{DEFAULT_OG_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{DEFAULT_OG_IMAGE}">
+
+<link rel="stylesheet" href="{base}css/style.css">
+<script type="application/ld+json">
+{breadcrumb_ld}
+</script>
+<script type="application/ld+json">
+{tribe_birth_order_json_ld()}
+</script>
+</head>
+<body>
+{header_html(base, "charts.html")}
+
+<main>
+  <p><a href="{base}charts.html">&larr; Charts</a></p>
+  <h2>The 12 Tribes of Israel in Birth Order</h2>
+  <p class="page-intro">The twelve tribes of Israel are named after the twelve sons of
+  <a href="{base}people/israel.html">Jacob</a>, whom God renamed Israel. Genesis 29–30 and 35 tell of
+  their births one by one, and each time the mother (or, for Benjamin, the father) explains the name.
+  Scripture lists the sons and tribes in many different orders, so the second table compares all of them.</p>
+
+  <h3>Jacob's sons in birth order</h3>
+  <div class="to-legend">{legend}</div>
+  {render_tribe_birth_order_table(base)}
+  <p class="kp-disclaimer">Leah's daughter <a href="{base}people/dinah.html">Dinah</a> was born after
+  Zebulun (Genesis 30:21). She is not the head of a tribe. The reasons for each name are paraphrased from
+  the verse given; “Name means” is the meaning given in Hitchcock's Bible Names Dictionary (1869).</p>
+
+  <h3>Every order Scripture lists the tribes in</h3>
+  <p class="page-intro">One column per passage, read top to bottom. Colors show which mother each son
+  descends from; Ephraim and Manasseh, Joseph's sons, are shown in Rachel's color. Click a column heading
+  for a note on that list.</p>
+  <div class="to-legend">{legend}</div>
+  {render_tribe_orders_table(base)}
+
+  {render_tribe_orders_notes()}
+
+  <h3>Why the lists differ</h3>
+  <ul class="to-why">
+    <li><strong>Thirteen tribal names, twelve places.</strong> Jacob adopted Joseph's sons Ephraim and
+    Manasseh as his own (Genesis 48:5), so Joseph's line counts as two tribes. Levi, the priestly tribe,
+    received no territory, because the LORD was their inheritance (Numbers 18:20-24; Joshua 13:14, 33).
+    Lists about land and camps therefore leave out Levi and Joseph and name Ephraim and Manasseh, which
+    keeps the count at twelve.</li>
+    <li><strong>Reuben, the firstborn, lost the birthright.</strong> 1 Chronicles 5:1-2 says the
+    birthright went to Joseph's sons because Reuben defiled his father's bed (Genesis 35:22; 49:3-4), while
+    leadership came through Judah. Judah leads the camp (Numbers 2:3) and the list in Revelation 7.</li>
+    <li><strong>Simeon is missing from Moses' blessing</strong> (Deuteronomy 33). The text does not say
+    why. Simeon's land was later given inside Judah's territory (Joshua 19:1, 9).</li>
+    <li><strong>Dan and Ephraim are missing from Revelation 7.</strong> The text does not say why, and
+    the reason is disputed. A common suggestion links Dan's absence to the tribe's idolatry
+    (Judges 18:30; 1 Kings 12:29-30), but Scripture never states the connection. Dan does receive land in
+    Ezekiel 48:1.</li>
+  </ul>
+
+  <h3>Questions</h3>
+  <dl class="to-faq">
+    <dt>Who was Jacob's firstborn son?</dt>
+    <dd><a href="{base}people/reuben.html">Reuben</a>, Leah's first son (Genesis 29:32; 49:3).</dd>
+    <dt>Who was the youngest?</dt>
+    <dd><a href="{base}people/benjamin.html">Benjamin</a>, Rachel's second son, born near Bethlehem.
+    Rachel died giving birth to him (Genesis 35:16-19).</dd>
+    <dt>Which mother had the most sons?</dt>
+    <dd>Leah, with six: Reuben, Simeon, Levi, Judah, Issachar, and Zebulun. Rachel, Bilhah, and Zilpah
+    each had two.</dd>
+    <dt>Is there a tribe of Joseph?</dt>
+    <dd>Usually Joseph's descendants are counted as two tribes, Ephraim and Manasseh (Genesis 48:5).
+    Some lists still name Joseph himself (Ezekiel 48:32; Revelation 7:8).</dd>
+  </dl>
+
+  <p>See also: <a href="{base}charts/twelve-tribes.html">The Twelve Tribes, By Mother</a>, every person
+  whose tribe Scripture records.</p>
+</main>
+
+{footer_html(base)}
+
+<script src="{base}js/app.js"></script>
+<script>initNavToggle();</script>
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------
 # "Job — Main Speaker by Chapter" chart (charts.html hub + charts/job-chapters.html)
 # ---------------------------------------------------------------------
 
@@ -4943,7 +5305,7 @@ def build_charts_list_page():
     base = ""
     canonical = f"{SITE_URL}/charts.html"
     title = "Charts — Lives of Scripture"
-    description = "Visual charts across the whole dataset, including the kings of Israel and Judah, the two genealogies of Jesus, the twelve tribes, the Herods alongside John the Baptist and Jesus, who's speaking in each chapter of Job, and whose story each chapter of Genesis and Acts tells."
+    description = "Visual charts across the whole dataset, including the kings of Israel and Judah, the two genealogies of Jesus, the twelve tribes by mother and in birth order, the Herods alongside John the Baptist and Jesus, who's speaking in each chapter of Job, and whose story each chapter of Genesis and Acts tells."
     breadcrumb_ld = breadcrumb_json_ld([("Home", f"{SITE_URL}/"), ("Charts", None)])
 
     return f"""<!DOCTYPE html>
@@ -5007,6 +5369,11 @@ def build_charts_list_page():
       <div class="name"><strong>The Twelve Tribes, By Mother</strong></div>
       <p class="chart-card-desc">Every person whose tribe Scripture records, grouped by which of Jacob's
       four wives they descend from, then by tribe, in one sunburst chart.</p>
+    </a>
+    <a class="person-card" href="{base}charts/twelve-tribes-birth-order.html">
+      <div class="name"><strong>The 12 Tribes of Israel in Birth Order</strong></div>
+      <p class="chart-card-desc">Jacob's twelve sons in birth order, with mother, naming verse, and name
+      meaning, plus every order Scripture lists the tribes in, side by side.</p>
     </a>
     <a class="person-card" href="{base}charts/job-chapters.html">
       <div class="name"><strong>Job &mdash; Main Speaker by Chapter</strong></div>
@@ -5173,6 +5540,7 @@ def build_sitemap(index, churches, places_index):
         (f"{SITE_URL}/charts/kings-and-prophets.html", "monthly", "0.6"),
         (f"{SITE_URL}/charts/genealogies-of-jesus.html", "monthly", "0.6"),
         (f"{SITE_URL}/charts/twelve-tribes.html", "monthly", "0.6"),
+        (f"{SITE_URL}/charts/twelve-tribes-birth-order.html", "monthly", "0.6"),
         (f"{SITE_URL}/charts/job-chapters.html", "monthly", "0.6"),
         (f"{SITE_URL}/charts/genesis-chapters.html", "monthly", "0.6"),
         (f"{SITE_URL}/charts/acts-chapters.html", "monthly", "0.6"),
@@ -5338,6 +5706,7 @@ def main():
     (charts_dir / "kings-and-prophets.html").write_text(build_kings_and_prophets_chart_page(kp_rows, kp_unplotted))
     (charts_dir / "genealogies-of-jesus.html").write_text(build_genealogies_chart_page(index_by_id, ref_by_id))
     (charts_dir / "twelve-tribes.html").write_text(build_tribe_sunburst_chart_page(build_tribe_layout()))
+    (charts_dir / "twelve-tribes-birth-order.html").write_text(build_tribe_orders_chart_page())
     (charts_dir / "job-chapters.html").write_text(build_job_chapters_chart_page(JC_CHAPTERS))
     (charts_dir / "genesis-chapters.html").write_text(build_genesis_chapters_chart_page(GC_CHAPTERS))
     (charts_dir / "acts-chapters.html").write_text(build_acts_chapters_chart_page(ACC_CHAPTERS))

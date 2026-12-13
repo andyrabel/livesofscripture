@@ -3759,3 +3759,35 @@ header.site-header nav a.nav-cta:hover {
   stroke-width: 1.6;
   stroke-dasharray: 5 3;
 }
+
+/* "The 12 Tribes of Israel in Birth Order" chart (charts/twelve-tribes-birth-order.html).
+   Mother color comes in per row/cell as the --to-mother custom property. */
+.to-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; margin: 0.25rem 0 0.6rem; }
+.to-legend-item, .to-mother { display: inline-flex; align-items: center; gap: 0.35rem; }
+.to-swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; flex: none; }
+.to-birth-table { font-size: 0.85rem; margin-bottom: 0.75rem; }
+.to-birth-table td.to-wrap { white-space: normal; min-width: 14rem; }
+.to-birth-table td.to-num { border-left: 4px solid var(--to-mother); font-weight: 700; text-align: center; }
+.to-num { text-align: center; color: var(--color-text-muted); }
+.to-ref { white-space: nowrap; color: var(--color-text-muted); }
+.to-src { font-size: 0.75rem; color: var(--color-text-muted); }
+.to-compare { border-collapse: separate; border-spacing: 3px; font-size: 0.82rem; margin-bottom: 1rem; }
+.to-compare thead th { vertical-align: bottom; text-align: left; font-weight: 600; padding: 0.2rem 0.3rem; min-width: 6.2rem; }
+.to-compare thead th a { color: inherit; }
+.to-col-ref { display: block; font-weight: 400; font-size: 0.72rem; color: var(--color-text-muted); }
+.to-compare th.to-num { min-width: 1.6rem; position: sticky; left: 0; background: var(--color-bg); }
+.to-cell {
+  white-space: nowrap;
+  padding: 0.3rem 0.45rem;
+  border-radius: 4px;
+  border-left: 4px solid var(--to-mother);
+  background: color-mix(in srgb, var(--to-mother) 14%, transparent);
+}
+.to-cell a { color: var(--color-text); text-decoration: none; }
+.to-cell a:hover { text-decoration: underline; }
+.to-mark { font-size: 0.7rem; color: var(--color-text-muted); }
+.to-notes, .to-why { font-size: 0.9rem; padding-left: 1.3rem; }
+.to-notes li, .to-why li { margin-bottom: 0.45rem; }
+.to-notes li:target { background: var(--color-surface); outline: 1px solid var(--color-border); border-radius: var(--radius); }
+.to-faq dt { font-weight: 600; margin-top: 0.6rem; }
+.to-faq dd { margin: 0.15rem 0 0 1rem; font-size: 0.92rem; }
