@@ -4005,7 +4005,16 @@ async function renderMapExplorer() {
     for (const id of state.ids) {
       const rg = regionGeom[id];
       if (rg) {
-        regionOverlays += `<path class="${rg.t === "poly" ? "map-region-fill" : "map-region-line"}" d="${rg.d}"/>`;
+        // Tribal territories (territory-of-*, plus Benjamin) take their
+        // tribe's --tribe-* color, resolved to a literal so the map-image
+        // export keeps it.
+        const tribe = id === "benjamin" ? "benjamin"
+          : id.startsWith("territory-of-") ? id.slice(13).replace(/-(east|west)$/, "") : "";
+        const tcol = tribe
+          ? getComputedStyle(document.documentElement).getPropertyValue(`--tribe-${tribe}`).trim()
+          : "";
+        const tstyle = tcol ? ` style="fill:${tcol};stroke:${tcol};fill-opacity:.28;stroke-opacity:.8"` : "";
+        regionOverlays += `<path class="${rg.t === "poly" ? "map-region-fill" : "map-region-line"}"${tstyle} d="${rg.d}"/>`;
       }
     }
     const geomLayer =

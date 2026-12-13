@@ -47,7 +47,7 @@
     {
       "id": "tribal-allotments",
       "name": "The tribal allotments",
-      "blurb": "The land divided among the tribes in Joshua 13–19, in the order the text describes it. Points mark the general area of each tribe, not its borders. Levi received towns instead of a territory.",
+      "blurb": "The land divided among the tribes in Joshua 13–19, in the order the text describes it. Shaded areas are approximate, reconstructed from the towns Joshua lists for each tribe, not exact borders. Levi received towns instead of a territory.",
       "extent": "holy-land",
       "places": ["territory-of-reuben", "territory-of-gad", "territory-of-manasseh-east", "territory-of-judah", "territory-of-ephraim", "territory-of-manasseh-west", "benjamin", "territory-of-simeon", "territory-of-zebulun", "territory-of-issachar", "territory-of-asher", "territory-of-naphtali", "territory-of-dan", "shiloh", "zorah", "dan"],
       "journeys": [

@@ -53,6 +53,7 @@ REGION_SRC = SRC / "regions"
 OUT_DIR = ROOT / "images" / "maps"
 MAPS_JSON = ROOT / "data" / "maps.json"
 PLACE_COORDS = Path(__file__).resolve().parent / "place_coords.json"
+TRIBAL_TERRITORIES = Path(__file__).resolve().parent / "tribal_territories.geojson"
 
 # Region/nation outlines: fetched from OpenBible.info's geometry/ files
 # (CC BY 4.0) named by each region place's `geojson` in place_coords.json.
@@ -392,6 +393,17 @@ def region_paths(ext_name, clip, lon_px, lat_px):
             kind = "line"
         if d:
             out[slug] = {"t": kind, "d": d}
+    # Approximate tribal-territory areas, built locally (no OpenBible
+    # geometry exists for them) by build_tribal_territories.py.
+    if TRIBAL_TERRITORIES.exists():
+        for f in json.loads(TRIBAL_TERRITORIES.read_text())["features"]:
+            geom = shape(f["geometry"])
+            if geom.is_empty or not geom.intersects(clip):
+                continue
+            geom = geom.intersection(clip).simplify(tol / 3)
+            d = "".join(geom_to_paths(geom, lon_px, lat_px))
+            if d:
+                out[f["properties"]["place_id"]] = {"t": "poly", "d": d}
     return out
 
 

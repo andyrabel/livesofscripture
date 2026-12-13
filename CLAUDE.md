@@ -1202,6 +1202,22 @@ site). Pieces:
   plainly states and inside that group's own `places` list; groups that
   aren't a route (nations-around-israel, divided-kingdom-capitals, etc.)
   have no `journeys` key.
+- **Tribal allotments (added 2026-12-12).** The `tribal-allotments` group
+  in `data/map-groups.json` shows the Joshua 13–19 territories as shaded
+  areas, one region place each: `territory-of-<tribe>` (Manasseh split
+  `-east`/`-west`) plus the older `benjamin`. OpenBible has no geometry for
+  these, so `_build/build_tribal_territories.py` (force-committed) builds
+  them. Each tribe has anchor towns Joshua places in it. Its area is the
+  union of those towns' Voronoi cells, computed separately on each side of
+  the Jordan and clipped to Natural Earth land minus lakes. The areas never
+  overlap, and they are reconstructions, not borders; the group blurb and
+  each place's `id_note` say so. Output is `_build/tribal_territories.geojson`
+  (force-committed), which `generate_maps.py`'s `region_paths()` merges into
+  `data/maps.json`. The map explorer colors these areas with the
+  `--tribe-*` palette. `place_mini_map_html()` never shows a `territory-of-*`
+  anchor as another place's neighbour. Re-run order:
+  `build_tribal_territories.py` → `generate_maps.py` → `generate_places.py`
+  → `generate_static_site.py`.
 - **Base styles: Parchment, Plain, and Terrain** (added 2026-09-02).
   "Terrain" (`data-mapstyle="topo"`, button labelled "Terrain") composites a
   real shaded-relief raster over a warm topographic palette. Pipeline:
