@@ -3787,6 +3787,9 @@ def build_tribe_sunburst_chart_page(layout):
   <p class="page-intro">{layout["total_people"]} people whose tribal descent Scripture states or the genealogy
   record traces, grouped first by which of Jacob's four wives they descend from, then by tribe. This is
   deliberately a minority of the site's people with a full profile — see the disclaimer below.</p>
+  <p>Looking for Jacob's twelve sons in birth order, or how the order of the tribes changes from Genesis
+  to Revelation? See <a href="{base}charts/twelve-tribes-birth-order.html">The 12 Tribes of Israel in
+  Birth Order</a>.</p>
 
   {legend}
 
