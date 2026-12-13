@@ -2839,6 +2839,90 @@
         ]
       ]
     },
+    "territory-of-asher": {
+      "lat": 33.0,
+      "lng": 35.15,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment along the coast north of Mount Carmel."
+    },
+    "territory-of-dan": {
+      "lat": 31.88,
+      "lng": 34.92,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment west of Benjamin, toward Joppa."
+    },
+    "territory-of-ephraim": {
+      "lat": 32.08,
+      "lng": 35.22,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment the central hill country."
+    },
+    "territory-of-gad": {
+      "lat": 32.05,
+      "lng": 35.72,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment in Gilead, east of the Jordan."
+    },
+    "territory-of-issachar": {
+      "lat": 32.6,
+      "lng": 35.45,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment around the eastern Jezreel valley."
+    },
+    "territory-of-judah": {
+      "lat": 31.45,
+      "lng": 35.05,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment the southern hill country west of the Dead Sea."
+    },
+    "territory-of-manasseh-east": {
+      "lat": 32.7,
+      "lng": 35.95,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment Bashan, east of the Jordan."
+    },
+    "territory-of-manasseh-west": {
+      "lat": 32.4,
+      "lng": 35.15,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment north of Ephraim, west of the Jordan."
+    },
+    "territory-of-naphtali": {
+      "lat": 33.05,
+      "lng": 35.5,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment in upper Galilee."
+    },
+    "territory-of-reuben": {
+      "lat": 31.65,
+      "lng": 35.8,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment east of the Dead Sea."
+    },
+    "territory-of-simeon": {
+      "lat": 31.2,
+      "lng": 34.85,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment in the Negev, around Beersheba."
+    },
+    "territory-of-zebulun": {
+      "lat": 32.76,
+      "lng": 35.28,
+      "confidence": 0,
+      "kind": "representative",
+      "note": "Approximate: the tribal allotment in lower Galilee."
+    },
     "thebez": {
       "lat": 32.32222,
       "lng": 35.36861,

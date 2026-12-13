@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-simeon",
+  "name": "Territory of Simeon",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "canaan-israel",
+  "eras": [],
+  "first_reference": "Joshua 19:1",
+  "references": [
+    "Joshua 19:1"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "Towns in the Negev, including Beersheba, given to Simeon inside Judah's territory, because Judah's portion was too large for them (Joshua 19:1-9).",
+  "geo": {
+    "lat": 31.2,
+    "lng": 34.85,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment in the Negev, around Beersheba."
+  }
+}

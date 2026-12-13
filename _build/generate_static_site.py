@@ -1599,6 +1599,12 @@ def place_mini_map_html(place, placed_places, base, n_neighbors=6):
     for e in placed_places:
         if e["place_id"] == place["place_id"]:
             continue
+        # Tribal-territory anchors (territory-of-*) are approximate label
+        # points for the map explorer's "tribal allotments" group, not
+        # identified sites, so they are never shown as another place's
+        # neighbour. A territory's own page still gets its locator map.
+        if e["place_id"].startswith("territory-of-"):
+            continue
         d = _haversine_km(slat, slng, e["lat"], e["lng"])
         cand.append((d, e["place_id"], e))
     cand.sort(key=lambda t: (t[0], t[1]))

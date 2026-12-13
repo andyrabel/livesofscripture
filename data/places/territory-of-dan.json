@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-dan",
+  "name": "Territory of Dan",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "canaan-israel",
+  "eras": [],
+  "first_reference": "Joshua 19:40",
+  "references": [
+    "Joshua 19:40"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The seventh and last lot, west of Benjamin toward Joppa, including Zorah and Eshtaol. The tribe lost its land there and moved north, capturing Leshem (Laish) and renaming it Dan (Joshua 19:40-48; Judges 18).",
+  "geo": {
+    "lat": 31.88,
+    "lng": 34.92,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment west of Benjamin, toward Joppa."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-manasseh-east",
+  "name": "Territory of Manasseh (east)",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "moab-transjordan",
+  "eras": [],
+  "first_reference": "Joshua 13:29",
+  "references": [
+    "Joshua 13:29"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The eastern half of Manasseh's inheritance: Bashan and half of Gilead, given by Moses to the clan of Machir son of Manasseh (Numbers 32:39-42; Joshua 13:29-31).",
+  "geo": {
+    "lat": 32.7,
+    "lng": 35.95,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment Bashan, east of the Jordan."
+  }
+}

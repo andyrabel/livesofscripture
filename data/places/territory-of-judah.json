@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-judah",
+  "name": "Territory of Judah",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "canaan-israel",
+  "eras": [],
+  "first_reference": "Joshua 15:1",
+  "references": [
+    "Joshua 15:1"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The first and largest lot west of the Jordan, stretching from the Dead Sea to the Mediterranean. Caleb received Hebron within it (Joshua 15:1-63).",
+  "geo": {
+    "lat": 31.45,
+    "lng": 35.05,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment the southern hill country west of the Dead Sea."
+  }
+}

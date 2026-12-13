@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-gad",
+  "name": "Territory of Gad",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "moab-transjordan",
+  "eras": [],
+  "first_reference": "Joshua 13:24",
+  "references": [
+    "Joshua 13:24"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "Land in Gilead, east of the Jordan, that Moses gave the tribe of Gad, running up the Jordan valley toward the Sea of Galilee (Numbers 32:33-36; Joshua 13:24-28).",
+  "geo": {
+    "lat": 32.05,
+    "lng": 35.72,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment in Gilead, east of the Jordan."
+  }
+}

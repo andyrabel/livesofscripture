@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-zebulun",
+  "name": "Territory of Zebulun",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "canaan-israel",
+  "eras": [],
+  "first_reference": "Joshua 19:10",
+  "references": [
+    "Joshua 19:10"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The third lot cast at Shiloh, in lower Galilee between Issachar and Asher (Joshua 19:10-16).",
+  "geo": {
+    "lat": 32.76,
+    "lng": 35.28,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment in lower Galilee."
+  }
+}

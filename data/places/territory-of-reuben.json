@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-reuben",
+  "name": "Territory of Reuben",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "moab-transjordan",
+  "eras": [],
+  "first_reference": "Joshua 13:15",
+  "references": [
+    "Joshua 13:15"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The land east of the Dead Sea that Moses gave the tribe of Reuben, from the Arnon valley north toward Heshbon (Numbers 32:33-37; Joshua 13:15-23).",
+  "geo": {
+    "lat": 31.65,
+    "lng": 35.8,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment east of the Dead Sea."
+  }
+}

@@ -62,6 +62,18 @@ OVERRIDES = {
 # as 0 to flag them as approximate label anchors, not identified sites.
 MANUAL = {
     "benjamin": (35.22, 31.85, "Approximate: the tribal territory north of Jerusalem."),
+    "territory-of-reuben": (35.80, 31.65, "Approximate: the tribal allotment east of the Dead Sea."),
+    "territory-of-gad": (35.72, 32.05, "Approximate: the tribal allotment in Gilead, east of the Jordan."),
+    "territory-of-manasseh-east": (35.95, 32.70, "Approximate: the tribal allotment Bashan, east of the Jordan."),
+    "territory-of-manasseh-west": (35.15, 32.40, "Approximate: the tribal allotment north of Ephraim, west of the Jordan."),
+    "territory-of-ephraim": (35.22, 32.08, "Approximate: the tribal allotment the central hill country."),
+    "territory-of-judah": (35.05, 31.45, "Approximate: the tribal allotment the southern hill country west of the Dead Sea."),
+    "territory-of-simeon": (34.85, 31.20, "Approximate: the tribal allotment in the Negev, around Beersheba."),
+    "territory-of-zebulun": (35.28, 32.76, "Approximate: the tribal allotment in lower Galilee."),
+    "territory-of-issachar": (35.45, 32.60, "Approximate: the tribal allotment around the eastern Jezreel valley."),
+    "territory-of-asher": (35.15, 33.00, "Approximate: the tribal allotment along the coast north of Mount Carmel."),
+    "territory-of-naphtali": (35.50, 33.05, "Approximate: the tribal allotment in upper Galilee."),
+    "territory-of-dan": (34.92, 31.88, "Approximate: the tribal allotment west of Benjamin, toward Joppa."),
     "ephraim-forest": (35.70, 32.20, "Approximate: a wood in Gilead, east of the Jordan (2 Samuel 18:6)."),
     "perea": (35.70, 31.95, "Approximate: the region east of the Jordan opposite Judea and Samaria."),
     "rock-of-oreb": (35.55, 32.00, "Approximate: a crossing near the Jordan where Oreb was killed (Judges 7:25)."),

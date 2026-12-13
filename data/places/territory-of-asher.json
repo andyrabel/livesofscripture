@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-asher",
+  "name": "Territory of Asher",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "canaan-israel",
+  "eras": [],
+  "first_reference": "Joshua 19:24",
+  "references": [
+    "Joshua 19:24"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The fifth lot, along the coast from Mount Carmel north toward Sidon (Joshua 19:24-31).",
+  "geo": {
+    "lat": 33.0,
+    "lng": 35.15,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment along the coast north of Mount Carmel."
+  }
+}

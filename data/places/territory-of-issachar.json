@@ -1,0 +1,29 @@
+{
+  "place_id": "territory-of-issachar",
+  "name": "Territory of Issachar",
+  "alt_names": [],
+  "tier": "stub",
+  "type": "region",
+  "region": "canaan-israel",
+  "eras": [],
+  "first_reference": "Joshua 19:17",
+  "references": [
+    "Joshua 19:17"
+  ],
+  "identification": {
+    "status": "secure",
+    "note": "The general area is clear from Joshua's boundary and town lists; exact borders are reconstructed, and the map point is an approximate label, not a border."
+  },
+  "modern_name": null,
+  "n_people": 0,
+  "related_people": [],
+  "unnamed_people": [],
+  "description": "The fourth lot, centered on the eastern Jezreel valley, including the town of Jezreel and Shunem (Joshua 19:17-23).",
+  "geo": {
+    "lat": 32.6,
+    "lng": 35.45,
+    "confidence": 0,
+    "kind": "representative",
+    "note": "Approximate: the tribal allotment around the eastern Jezreel valley."
+  }
+}
