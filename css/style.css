@@ -666,6 +666,37 @@ a.badge-link:focus-visible {
   margin-bottom: 1.5rem;
 }
 
+/* Church page thumbnail locator map: the city alone, enlarges on hover. */
+.church-map {
+  float: right;
+  position: relative;
+  z-index: 5;
+  width: 180px;
+  margin: 0.25rem 0 0.75rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--map-water);
+  transform-origin: top right;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.church-map svg { display: block; width: 100%; height: auto; }
+.church-map:hover,
+.church-map:focus-visible {
+  transform: scale(2.2);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+@media (max-width: 600px) {
+  .church-map { width: 130px; }
+  .church-map:hover, .church-map:focus-visible { transform: scale(2.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .church-map { transition: none; }
+}
+/* Clear the float before the members section. */
+#person-main .church-map ~ section { clear: both; }
+
 .church-photo-link {
   display: block;
 }

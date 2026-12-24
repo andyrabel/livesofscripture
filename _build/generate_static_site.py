@@ -1158,6 +1158,7 @@ def build_church_detail_page(church, index_by_id, gender_by_id):
 
   {photo_html}
 
+  {church_locator_map_html(church, base)}
   <p>{esc(church["description"])}</p>
   {references_html}
 
@@ -1730,6 +1731,66 @@ def place_mini_map_html(place, placed_places, base, n_neighbors=6):
     </svg>
     <figcaption><span>This map is not copyrighted &mdash; free to reuse. Base geometry &copy; Natural Earth (public domain); locations from <a href="https://www.openbible.info/geo/">OpenBible.info</a> (CC BY 4.0)</span> <a href="{explorer_href}">Open in the map explorer &#8594;</a></figcaption>
   </figure>"""
+
+
+# Church id -> place id, where the two differ.
+CHURCH_PLACE_IDS = {
+    "antioch-syria": "antioch",
+    "antioch-pisidia": "antioch-of-pisidia",
+}
+
+
+def church_locator_map_html(church, base):
+    """A thumbnail locator map for a church page: the city's own marker and
+    name only, no neighbouring places, on the Biblical World base map. CSS
+    enlarges it on hover / focus (.church-map)."""
+    place_id = CHURCH_PLACE_IDS.get(church["church_id"], church["church_id"])
+    place_path = ROOT / "data" / "places" / f"{place_id}.json"
+    if not place_path.exists():
+        return ""
+    place = json.loads(place_path.read_text())
+    geo = place.get("geo")
+    if not geo or geo.get("lat") is None:
+        return ""
+    ext = maps_data()["biblical-world"]
+    x, y = _proj(ext, geo["lat"], geo["lng"])
+
+    # Fixed 4:3 window centred on the city, clamped to the extent, wide enough
+    # to show coastlines to orient by.
+    vw, vh = 520.0, 390.0
+    vx = max(0.0, min(x - vw / 2, ext["width"] - vw))
+    vy = max(0.0, min(y - vh / 2, ext["height"] - vh))
+
+    lakes = "".join(f'<path class="map-lake" d="{d}"/>' for d in ext["lakes"])
+    rivers = "".join(f'<path class="map-river" d="{d}"/>' for d in ext["rivers"])
+    region = ""
+    reg = ext.get("regions", {}).get(place_id)
+    if geo.get("kind") == "representative" and reg:
+        cls = "map-region-fill" if reg["t"] == "poly" else "map-region-line"
+        region = f'<path class="{cls}" d="{reg["d"]}"/>'
+
+    name = church["name"].split(" (")[0]
+    fs = 30
+    anchor_end = x > vx + vw * 0.62
+    tx = -17 if anchor_end else 17
+    ta = ' text-anchor="end"' if anchor_end else ""
+    marker = (f'<g class="map-mk mk-subject" transform="translate({x:.1f},{y:.1f})">'
+              f'<circle r="11" style="stroke-width:3"/>'
+              f'<text x="{tx}" y="{fs * 0.34:.1f}" style="font-size:{fs}px;stroke-width:5px"{ta}>{esc(name)}</text></g>')
+    caption = (f'<text class="map-caption" x="{vx + 6:.1f}" y="{vy + vh - 6:.1f}" '
+               f'style="font-size:10px">LivesOfScripture.org &#183; no copyright claimed on this map</text>')
+    href = f'{base}places/{esc(place_id)}.html'
+    return f"""<a class="church-map" href="{href}" aria-label="Map showing the location of {esc(name)} — go to the {esc(place['name'])} place page">
+    <svg viewBox="{vx:.1f} {vy:.1f} {vw:.1f} {vh:.1f}" role="img" aria-label="Locator map for {esc(name)}">
+      <rect class="map-water-rect" x="{vx:.1f}" y="{vy:.1f}" width="{vw:.1f}" height="{vh:.1f}"/>
+      <path class="map-land" d="{ext['land']}"/>
+      {lakes}
+      {rivers}
+      {region}
+      {marker}
+      {caption}
+    </svg>
+  </a>"""
 
 
 def _filesize_label(path):
