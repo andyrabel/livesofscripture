@@ -1952,6 +1952,7 @@ def build_map_explorer_page(places_index):
       </div>
       <details class="mapx-picker" id="mapx-picker">
         <summary>Add or remove places</summary>
+        <label class="mapx-select-all"><input type="checkbox" id="mapx-select-all"> <span id="mapx-select-all-label">Select all</span></label>
         <div class="mapx-list" id="mapx-list"></div>
       </details>
       <input type="hidden" id="mapx-url">

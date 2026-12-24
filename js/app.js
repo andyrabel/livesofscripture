@@ -4164,6 +4164,14 @@ async function renderMapExplorer() {
     els.list.querySelectorAll("input").forEach((cb) => {
       cb.checked = state.ids.has(cb.value);
     });
+    const selAll = document.getElementById("mapx-select-all");
+    if (selAll) {
+      const nOn = placed.filter((p) => state.ids.has(p.place_id)).length;
+      selAll.checked = nOn > 0 && nOn === placed.length;
+      selAll.indeterminate = nOn > 0 && nOn < placed.length;
+      const lbl = document.getElementById("mapx-select-all-label");
+      if (lbl) lbl.textContent = selAll.checked ? "Unselect all" : "Select all";
+    }
     document.querySelectorAll("#mapx-extent button").forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.v === state.extent),
     );
@@ -4312,6 +4320,20 @@ async function renderMapExplorer() {
     state.journeys.clear();
     refresh();
   });
+
+  const selAllCb = document.getElementById("mapx-select-all");
+  if (selAllCb) {
+    selAllCb.addEventListener("change", () => {
+      // Partly selected (indeterminate) or none -> select all; all -> none.
+      const allOn = placed.every((p) => state.ids.has(p.place_id));
+      if (allOn) state.ids.clear();
+      else placed.forEach((p) => state.ids.add(p.place_id));
+      state.groupId = null;
+      state.journeys.clear();
+      hideInspect();
+      refresh();
+    });
+  }
 
   document.getElementById("mapx-extent").addEventListener("click", (e) => {
     const b = e.target.closest("button");

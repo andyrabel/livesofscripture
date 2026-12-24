@@ -3633,6 +3633,7 @@ header.site-header nav a.nav-cta:hover {
 .mapx-picker .mapx-list { max-height: 40vh; overflow: auto; border-top: 1px solid var(--color-border); }
 .mapx-picker label { display: flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0.65rem; font-size: 0.85rem; cursor: pointer; }
 .mapx-picker label:hover { background: var(--map-lake); }
+.mapx-picker .mapx-select-all { border-top: 1px solid var(--color-border); font-weight: 600; }
 .mapx-labels { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
 .mapx-labels[hidden] { display: none; }
 .mapx-journeys { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
