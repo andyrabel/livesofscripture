@@ -3633,7 +3633,13 @@ header.site-header nav a.nav-cta:hover {
 .mapx-picker .mapx-list { max-height: 40vh; overflow: auto; border-top: 1px solid var(--color-border); }
 .mapx-picker label { display: flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0.65rem; font-size: 0.85rem; cursor: pointer; }
 .mapx-picker label:hover { background: var(--map-lake); }
-.mapx-picker .mapx-search { display: block; width: calc(100% - 1.3rem); margin: 0 0.65rem 0.5rem; padding: 0.35rem 0.5rem; font: inherit; font-size: 0.85rem; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); box-sizing: border-box; }
+.mapx-picker .mapx-search-wrap { position: relative; margin: 0 0.65rem 0.5rem; }
+.mapx-picker .mapx-search-clear { position: absolute; top: 50%; right: 0.3rem; transform: translateY(-50%); width: 1.6rem; height: 1.6rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-text-muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.mapx-picker .mapx-search-clear:hover,
+.mapx-picker .mapx-search-clear:focus-visible { background: var(--map-lake); color: var(--color-text); }
+.mapx-picker .mapx-search-clear[hidden] { display: none; }
+.mapx-picker .mapx-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.mapx-picker .mapx-search { display: block; width: 100%; margin: 0; padding: 0.35rem 2rem 0.35rem 0.5rem; font: inherit; font-size: 0.85rem; color: var(--color-text); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); box-sizing: border-box; }
 .mapx-picker label[hidden] { display: none; }
 .mapx-picker .mapx-no-match { margin: 0; padding: 0.5rem 0.65rem; font-size: 0.85rem; color: var(--color-text-muted); }
 .mapx-picker .mapx-select-all { border-top: 1px solid var(--color-border); font-weight: 600; }

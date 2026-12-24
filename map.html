@@ -119,7 +119,10 @@
       </div>
       <details class="mapx-picker" id="mapx-picker">
         <summary>Add or remove places</summary>
-        <input type="search" class="mapx-search" id="mapx-search" placeholder="Filter places…" aria-label="Filter the places list" autocomplete="off">
+        <div class="mapx-search-wrap">
+          <input type="search" class="mapx-search" id="mapx-search" placeholder="Filter places…" aria-label="Filter the places list" autocomplete="off">
+          <button type="button" class="mapx-search-clear" id="mapx-search-clear" aria-label="Clear the filter" title="Clear the filter" hidden>&times;</button>
+        </div>
         <label class="mapx-select-all"><input type="checkbox" id="mapx-select-all"> <span id="mapx-select-all-label">Select all</span></label>
         <div class="mapx-list" id="mapx-list"></div>
         <p class="mapx-no-match" id="mapx-no-match" hidden>No places match.</p>

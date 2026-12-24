@@ -4317,6 +4317,7 @@ async function renderMapExplorer() {
   const selAllCb = document.getElementById("mapx-select-all");
   const searchEl = document.getElementById("mapx-search");
   const noMatchEl = document.getElementById("mapx-no-match");
+  const searchClearBtn = document.getElementById("mapx-search-clear");
   const placeSearchText = new Map(
     placed.map((p) => [
       p.place_id,
@@ -4352,8 +4353,16 @@ async function renderMapExplorer() {
         l.hidden = !ids.has(l.querySelector("input").value);
       });
       if (noMatchEl) noMatchEl.hidden = ids.size > 0;
+      if (searchClearBtn) searchClearBtn.hidden = !searchEl.value;
       updateSelectAll();
     });
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener("click", () => {
+        searchEl.value = "";
+        searchEl.dispatchEvent(new Event("input"));
+        searchEl.focus();
+      });
+    }
   }
   if (selAllCb) {
     selAllCb.addEventListener("change", () => {
