@@ -1952,8 +1952,10 @@ def build_map_explorer_page(places_index):
       </div>
       <details class="mapx-picker" id="mapx-picker">
         <summary>Add or remove places</summary>
+        <input type="search" class="mapx-search" id="mapx-search" placeholder="Filter places…" aria-label="Filter the places list" autocomplete="off">
         <label class="mapx-select-all"><input type="checkbox" id="mapx-select-all"> <span id="mapx-select-all-label">Select all</span></label>
         <div class="mapx-list" id="mapx-list"></div>
+        <p class="mapx-no-match" id="mapx-no-match" hidden>No places match.</p>
       </details>
       <input type="hidden" id="mapx-url">
       <label class="mapx-labels"><input type="checkbox" id="mapx-all-locations" checked> Show every location</label>

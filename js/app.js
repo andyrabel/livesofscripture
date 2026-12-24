@@ -4164,14 +4164,7 @@ async function renderMapExplorer() {
     els.list.querySelectorAll("input").forEach((cb) => {
       cb.checked = state.ids.has(cb.value);
     });
-    const selAll = document.getElementById("mapx-select-all");
-    if (selAll) {
-      const nOn = placed.filter((p) => state.ids.has(p.place_id)).length;
-      selAll.checked = nOn > 0 && nOn === placed.length;
-      selAll.indeterminate = nOn > 0 && nOn < placed.length;
-      const lbl = document.getElementById("mapx-select-all-label");
-      if (lbl) lbl.textContent = selAll.checked ? "Unselect all" : "Select all";
-    }
+    updateSelectAll();
     document.querySelectorAll("#mapx-extent button").forEach((b) =>
       b.setAttribute("aria-pressed", b.dataset.v === state.extent),
     );
@@ -4322,12 +4315,54 @@ async function renderMapExplorer() {
   });
 
   const selAllCb = document.getElementById("mapx-select-all");
+  const searchEl = document.getElementById("mapx-search");
+  const noMatchEl = document.getElementById("mapx-no-match");
+  const placeSearchText = new Map(
+    placed.map((p) => [
+      p.place_id,
+      [p.name, ...(p.alt_names || [])].join(" ").toLowerCase(),
+    ]),
+  );
+  // The places the list currently shows: all of them, or those matching the
+  // filter box. Select all / Unselect all act on this set only.
+  function visiblePlaces() {
+    const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+    if (!q) return placed;
+    return placed.filter((p) => placeSearchText.get(p.place_id).includes(q));
+  }
+  function updateSelectAll() {
+    if (!selAllCb) return;
+    const vis = visiblePlaces();
+    const filtered = vis.length !== placed.length;
+    const nOn = vis.filter((p) => state.ids.has(p.place_id)).length;
+    selAllCb.checked = nOn > 0 && nOn === vis.length;
+    selAllCb.indeterminate = nOn > 0 && nOn < vis.length;
+    selAllCb.disabled = vis.length === 0;
+    const lbl = document.getElementById("mapx-select-all-label");
+    if (lbl) {
+      lbl.textContent =
+        (selAllCb.checked ? "Unselect all" : "Select all") +
+        (filtered ? ` ${vis.length} match${vis.length === 1 ? "" : "es"}` : "");
+    }
+  }
+  if (searchEl) {
+    searchEl.addEventListener("input", () => {
+      const ids = new Set(visiblePlaces().map((p) => p.place_id));
+      els.list.querySelectorAll("label").forEach((l) => {
+        l.hidden = !ids.has(l.querySelector("input").value);
+      });
+      if (noMatchEl) noMatchEl.hidden = ids.size > 0;
+      updateSelectAll();
+    });
+  }
   if (selAllCb) {
     selAllCb.addEventListener("change", () => {
-      // Partly selected (indeterminate) or none -> select all; all -> none.
-      const allOn = placed.every((p) => state.ids.has(p.place_id));
-      if (allOn) state.ids.clear();
-      else placed.forEach((p) => state.ids.add(p.place_id));
+      // Partly selected (indeterminate) or none -> select all shown;
+      // all shown selected -> unselect them.
+      const vis = visiblePlaces();
+      const allOn = vis.every((p) => state.ids.has(p.place_id));
+      if (allOn) vis.forEach((p) => state.ids.delete(p.place_id));
+      else vis.forEach((p) => state.ids.add(p.place_id));
       state.groupId = null;
       state.journeys.clear();
       hideInspect();
